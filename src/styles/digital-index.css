@@ -1,0 +1,357 @@
+@layer components {
+.digital-index {
+  --index-bg: var(--surface-index);
+  --index-ink: var(--ink);
+  --index-muted: #524d43;
+  --index-gold-ink: var(--gold-deep);
+  --index-hairline: rgb(17 16 14 / .11);
+  --index-radius: clamp(16px, 1.8vw, 22px);
+
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+  margin-top: -1px;
+  scroll-margin-top: 32px;
+  color-scheme: light;
+  color: var(--index-ink);
+  background:
+    radial-gradient(ellipse 72% 44% at 26% 18%, rgb(250 248 242 / .72), transparent 72%),
+    var(--index-bg);
+  overflow-x: clip;
+}
+
+.digital-index-shell {
+  position: relative;
+  width: min(91%, 1460px);
+  margin-inline: auto;
+  padding-block: clamp(84px, 8.5vw, 124px) clamp(88px, 9vw, 132px);
+}
+
+.digital-index-header {
+  padding-bottom: clamp(22px, 2.6vw, 32px);
+  margin-bottom: clamp(10px, 1.4vw, 18px);
+  border-bottom: 1px solid var(--index-hairline);
+}
+
+.digital-index-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--index-gold-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.digital-index-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+}
+
+.digital-index-header h2 {
+  color: var(--index-ink);
+  font: 600 clamp(38px, 4.4vw, 64px)/1.4 var(--font-display);
+}
+
+.digital-index-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.digital-index-row {
+  --open: 0;
+  --focus: 0.45;
+  position: relative;
+}
+
+.digital-index-row + .digital-index-row {
+  border-top: 1px solid var(--index-hairline);
+}
+
+.digital-index-group {
+  margin: clamp(22px, 2.4vw, 32px) 0 0;
+  padding-inline: 12px;
+  color: var(--index-gold-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.digital-index-link {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(300px, 1.18fr);
+  grid-template-areas: "copy media";
+  align-items: center;
+  gap: clamp(24px, 4vw, 68px);
+  padding-block: clamp(28px, 3.4vw, 44px);
+  padding-inline: 12px;
+  border-radius: 20px;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 320ms var(--ease-editorial);
+}
+
+.digital-index-link:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 4px;
+  background-color: rgb(17 16 14 / .035);
+}
+
+.digital-index-link:active {
+  background-color: rgb(17 16 14 / .055);
+}
+
+.digital-index-copy {
+  grid-area: copy;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  opacity: calc(0.38 + 0.42 * var(--open, 0) + 0.2 * var(--focus, 0.45));
+  transform: translate3d(calc((1 - var(--open, 0)) * 16px), 0, 0);
+}
+
+.digital-index-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.digital-index-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--index-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  transition: color 300ms var(--ease-editorial);
+}
+
+.digital-index-num::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--index-gold-ink);
+  opacity: calc(0.24 + 0.76 * var(--focus, 0.45));
+  transform: scale(calc(0.55 + 0.45 * var(--focus, 0.45)));
+  transition: background-color 300ms var(--ease-editorial);
+}
+
+.digital-index-label {
+  color: var(--index-muted);
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.55;
+  transition: color 300ms var(--ease-editorial);
+}
+
+.digital-index-title {
+  margin: 0;
+  color: var(--index-ink);
+  font: 600 clamp(36px, 4.2vw, 62px)/1.4 var(--font-display);
+  text-wrap: balance;
+  text-decoration: none;
+  transition:
+    color 320ms var(--ease-editorial),
+    transform 320ms var(--ease-editorial);
+}
+
+.digital-index-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  color: var(--index-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: calc(0.45 + 0.55 * var(--focus, 0.45));
+  transition:
+    color 320ms var(--ease-editorial),
+    opacity 320ms var(--ease-editorial);
+}
+
+.digital-index-cue svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 320ms var(--ease-editorial);
+}
+
+.digital-index-media {
+  grid-area: media;
+  position: relative;
+  justify-self: stretch;
+  width: 100%;
+  aspect-ratio: 2.25 / 1;
+  border-radius: var(--index-radius);
+  overflow: hidden;
+  background: #e2dcd0;
+  opacity: min(1, calc(var(--open, 0) * 3.2));
+  clip-path: inset(0 0 0 calc((1 - var(--open, 0)) * 100%) round var(--index-radius));
+  transition: box-shadow 360ms var(--ease-editorial);
+}
+
+.digital-index-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: scale(calc(1.07 - 0.07 * var(--open, 0)));
+  transform-origin: 82% 50%;
+}
+
+.digital-index-photo {
+  object-fit: cover;
+  transition: filter 360ms var(--ease-editorial);
+}
+
+.digital-index-link:is(:focus-visible, :active) .digital-index-copy {
+  opacity: 1;
+}
+
+.digital-index-link:is(:focus-visible, :active) .digital-index-title {
+  color: var(--gold-deep);
+}
+
+.digital-index-link:is(:focus-visible, :active) .digital-index-label,
+.digital-index-link:is(:focus-visible, :active) .digital-index-num {
+  color: var(--index-ink);
+}
+
+.digital-index-link:is(:focus-visible, :active) .digital-index-cue {
+  color: var(--gold-deep);
+  opacity: 1;
+}
+
+.digital-index-link:is(:focus-visible, :active) .digital-index-cue svg {
+  transform: translate3d(-5px, 0, 0);
+}
+
+.digital-index-link:is(:focus-visible, :active) .digital-index-media {
+  box-shadow: 0 20px 44px -26px rgb(17 16 14 / .32);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .digital-index-link:hover {
+    background-color: rgb(17 16 14 / .028);
+  }
+
+  .digital-index-link:hover .digital-index-copy {
+    opacity: 1;
+  }
+
+  .digital-index-link:hover .digital-index-title {
+    color: var(--gold-deep);
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  .digital-index-link:hover .digital-index-label,
+  .digital-index-link:hover .digital-index-num {
+    color: var(--index-ink);
+  }
+
+  .digital-index-link:hover .digital-index-num::before {
+    background: var(--gold-deep);
+    opacity: 1;
+  }
+
+  .digital-index-link:hover .digital-index-cue {
+    color: var(--gold-deep);
+    opacity: 1;
+  }
+
+  .digital-index-link:hover .digital-index-cue svg {
+    transform: translate3d(-5px, 0, 0);
+  }
+
+  .digital-index-link:hover .digital-index-media {
+    box-shadow: 0 22px 48px -28px rgb(17 16 14 / .34);
+  }
+
+  .digital-index-link:hover .digital-index-photo {
+    filter: contrast(1.03) brightness(1.02);
+  }
+}
+
+@media (max-width: 767px) {
+  .digital-index {
+    scroll-margin-top: 56px;
+  }
+
+  .digital-index-shell {
+    width: calc(100% - 32px);
+    padding-block: 88px 72px;
+  }
+
+  .digital-index-group {
+    padding-inline: 4px;
+  }
+
+  .digital-index-link {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "media";
+    gap: 16px;
+    padding-block: 22px 24px;
+    padding-inline: 4px;
+  }
+
+  .digital-index-copy {
+    transform: translate3d(calc((1 - var(--open, 0)) * 8px), 0, 0);
+  }
+
+  .digital-index-title {
+    font-size: clamp(32px, 8.6vw, 44px);
+  }
+
+  .digital-index-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digital-index-copy,
+  .digital-index-num::before,
+  .digital-index-frame,
+  .digital-index-title,
+  .digital-index-cue svg {
+    transform: none;
+  }
+
+  .digital-index-copy,
+  .digital-index-cue,
+  .digital-index-num::before {
+    opacity: 1;
+  }
+
+  .digital-index-media {
+    opacity: 1;
+    clip-path: inset(0 round var(--index-radius));
+  }
+
+  .digital-index-link,
+  .digital-index-title,
+  .digital-index-label,
+  .digital-index-num,
+  .digital-index-num::before,
+  .digital-index-cue,
+  .digital-index-cue svg,
+  .digital-index-media,
+  .digital-index-photo {
+    transition: none;
+  }
+
+  .digital-index-link:is(:hover, :focus-visible, :active) .digital-index-title,
+  .digital-index-link:is(:hover, :focus-visible, :active) .digital-index-cue svg {
+    transform: none;
+  }
+}
+}
